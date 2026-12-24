@@ -163,12 +163,12 @@ describe("통행료", () => {
     expect(cashOf(state, 1)).toBe(1500);
   });
 
-  it("돈이 모자라도 통행료를 다 내고 현금이 0 아래가 된다 (파산 처리는 작업 05)", () => {
+  it("현금도 땅도 없어 통행료를 못 내면 파산한다 (작업 05에서 규칙 변경, 자세한 테스트는 bankruptcy.test.ts)", () => {
     let state = setOwner(createGame(["가", "나"]), 38, 1);
     state = setPlayer(state, 0, { position: 30, cash: 10 });
     state = roll(state, [3, 5]);
-    expect(cashOf(state, 0)).toBe(-42);
-    expect(cashOf(state, 1)).toBe(1552);
+    expect(state.players[0].isBankrupt).toBe(true);
+    expect(cashOf(state, 1)).toBe(1510);
   });
 });
 

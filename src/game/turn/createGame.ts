@@ -28,6 +28,7 @@ export function createGame(playerNames: readonly string[]): GameState {
       name,
       position: START_POSITION,
       cash: STARTING_CASH,
+      isBankrupt: false,
     })),
     currentPlayerIndex: 0,
     turnNumber: 1,
@@ -38,5 +39,8 @@ export function createGame(playerNames: readonly string[]): GameState {
     lastMove: null,
     owners: Array.from({ length: BOARD_SIZE }, () => null),
     lastToll: null,
+    pendingToll: null,
+    lastBankruptcy: null,
+    winnerId: null,
   };
 }

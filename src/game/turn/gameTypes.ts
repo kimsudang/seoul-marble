@@ -13,15 +13,20 @@ export type Player = {
   position: number;
   /** 가진 돈 (만 원) */
   cash: number;
+  /** 파산해서 탈락했는지. 탈락한 사람의 말은 판에 남지만 차례는 건너뛴다. (작업 05 D-5) */
+  isBankrupt: boolean;
 };
 
 /**
  * 차례 안의 단계.
  * - awaitingRoll: 주사위를 기다림
  * - moved: 말이 도착함. 더블이었으면 한 번 더 굴릴 수 있고, 아니면 차례 넘기기만 받는다.
+ * - sellingProperty: 통행료를 낼 현금이 모자라 땅을 파는 중. 땅 팔기만 받는다. (작업 05)
+ * - finished: 한 명만 남아 게임이 끝남. 어떤 행동도 받지 않는다.
  * [결정] 도착 후 바로 다음 사람으로 넘기지 않는다. 작업 04에서 "땅을 살까요?"를 물어볼 틈이 필요하다. (작업 03 D-3)
  */
-export type TurnPhase = "awaitingRoll" | "moved";
+export type TurnPhase =
+  "awaitingRoll" | "moved" | "sellingProperty" | "finished";
 
 /** 마지막으로 움직인 결과. 화면에서 "월급을 받았어요" 같은 안내를 띄울 때 쓴다. */
 export type MoveResult = {
@@ -39,6 +44,15 @@ export type TollPayment = {
   payerId: number;
   ownerId: number;
   amount: number;
+};
+
+/** 파산 결과. 화면에서 "OO님이 파산했어요" 안내를 띄울 때 쓴다. */
+export type Bankruptcy = {
+  playerId: number;
+  /** 남은 돈을 받은 사람 (통행료를 받을 땅 주인) */
+  creditorId: number;
+  /** 받은 사람에게 넘어간 금액 (현금 + 판 땅값 전부) */
+  amountPaid: number;
 };
 
 export type GameState = {
@@ -64,6 +78,15 @@ export type GameState = {
   owners: readonly (number | null)[];
   /** 마지막 이동에서 낸 통행료. 내지 않았으면 null */
   lastToll: TollPayment | null;
+  /**
+   * 아직 내지 못한 통행료. 현금이 모자라 땅을 파는 중(sellingProperty)일 때만 값이 있다.
+   * [결정] 빚으로 남기지 않는다. 현금이 모일 때까지 한 푼도 내지 않고 기다렸다가, 모이면 한 번에 낸다. (작업 05 D-2)
+   */
+  pendingToll: TollPayment | null;
+  /** 바로 앞에서 일어난 파산. 다음 사람이 차례를 넘기면 지운다. */
+  lastBankruptcy: Bankruptcy | null;
+  /** 게임이 끝났을 때 승자의 플레이어 id. 끝나지 않았으면 null */
+  winnerId: number | null;
 };
 
 export type GameAction =
@@ -72,4 +95,6 @@ export type GameAction =
   /** 차례를 다음 사람에게 넘긴다. 주인 없는 땅을 사지 않았다면 그냥 넘어간다. (docs/결정사항.md G08) */
   | { type: "endTurn" }
   /** 지금 서 있는 주인 없는 땅을 산다. 어느 칸인지는 현재 플레이어 위치로 정해진다. */
-  | { type: "buyProperty" };
+  | { type: "buyProperty" }
+  /** 통행료를 마련하려고 내 땅 하나를 은행에 판다. 땅값 전액을 받는다. (docs/결정사항.md G06) */
+  | { type: "sellProperty"; cellIndex: number };
