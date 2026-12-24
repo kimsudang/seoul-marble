@@ -33,6 +33,14 @@ export type MoveResult = {
   sentToDesertIsland: boolean;
 };
 
+/** 남의 땅에 도착해 통행료를 낸 결과. 화면에서 "통행료 52만을 냈어요" 안내를 띄울 때 쓴다. */
+export type TollPayment = {
+  cellIndex: number;
+  payerId: number;
+  ownerId: number;
+  amount: number;
+};
+
 export type GameState = {
   players: readonly Player[];
   /** 지금 차례인 플레이어의 players 배열 위치 */
@@ -48,10 +56,20 @@ export type GameState = {
   lastRoll: DicePair | null;
   /** 이번 차례에 마지막으로 움직인 결과. 아직 안 움직였으면 null */
   lastMove: MoveResult | null;
+  /**
+   * 칸 번호별 주인의 플레이어 id. 주인이 없거나 살 수 없는 칸이면 null. 길이는 판의 칸 수(40).
+   * [결정] 플레이어 쪽이 아니라 칸 쪽에 주인을 적는다. 도착할 때마다 "이 칸 주인이 누구지?"를 바로 찾기 위해서다.
+   *        플레이어가 가진 땅 목록은 여기서 계산한다(propertiesOwnedBy). 같은 정보를 두 곳에 적지 않는다. (작업 04 D-3)
+   */
+  owners: readonly (number | null)[];
+  /** 마지막 이동에서 낸 통행료. 내지 않았으면 null */
+  lastToll: TollPayment | null;
 };
 
 export type GameAction =
   /** 주사위를 굴렸다. 눈은 reducer 밖에서 rollDice()로 만든다. (작업 03 4-2) */
   | { type: "rollDice"; dice: DicePair }
-  /** 차례를 다음 사람에게 넘긴다. */
-  | { type: "endTurn" };
+  /** 차례를 다음 사람에게 넘긴다. 주인 없는 땅을 사지 않았다면 그냥 넘어간다. (docs/결정사항.md G08) */
+  | { type: "endTurn" }
+  /** 지금 서 있는 주인 없는 땅을 산다. 어느 칸인지는 현재 플레이어 위치로 정해진다. */
+  | { type: "buyProperty" };
