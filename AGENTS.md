@@ -224,4 +224,4 @@ npm run format:check  # 코드 모양 검사만
     - 코드에서 import해 쓰는 그림은 `src/` 아래, 파일 주소로 직접 여는 파일(파비콘 등)은 `public/`에 둡니다.
   - 에셋 파일 이름은 영어 소문자와 `-`, `_`로 짓습니다. 이름 변경은 먼저 질문합니다.
   - 디자인 방향: **A. 종이 보드게임** (2026-12-25). 시안: https://claude.ai/artifact/4YyA1LAui3ePSeDF7FhmhE
-  - [미정] 그림 형식(SVG/PNG), 해상도 기준 (D02)
+  - 그림 형식: 칸 아이콘은 **코드에 직접 그린 SVG** (2026-12-25, D02). 글꼴은 Jua·Gowun Dodum을 `@fontsource` 패키지로 배포

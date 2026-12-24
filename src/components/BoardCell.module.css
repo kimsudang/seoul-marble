@@ -1,0 +1,139 @@
+/* 칸 하나. 테두리 선은 판(GameBoard)의 격자 틈으로 그리므로 칸에는 테두리가 없다. */
+.cell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  list-style: none;
+  background: var(--color-surface);
+}
+
+/* 탈것, 카드, 납부칸은 조금 진한 종이색 (시안 A) */
+.vehicle,
+.special {
+  background: var(--color-surface-muted);
+}
+
+/* 가격대 띠 */
+.band {
+  flex: 0 0 var(--size-cell-band);
+  border-bottom: var(--border-width-thin) solid var(--color-line);
+}
+
+.tier-1 {
+  background: var(--color-tier-1);
+}
+.tier-2 {
+  background: var(--color-tier-2);
+}
+.tier-3 {
+  background: var(--color-tier-3);
+}
+.tier-4 {
+  background: var(--color-tier-4);
+}
+.tier-5 {
+  background: var(--color-tier-5);
+}
+.tier-6 {
+  background: var(--color-tier-6);
+}
+.tier-7 {
+  background: var(--color-tier-7);
+}
+.tier-8 {
+  background: var(--color-tier-8);
+}
+
+.landmarkBand {
+  background: var(--color-landmark);
+}
+
+.content {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 2px;
+  text-align: center;
+}
+
+.icon {
+  width: var(--size-cell-icon);
+  height: var(--size-cell-icon);
+  flex: 0 0 auto;
+}
+
+.name {
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-cell-name);
+  line-height: 1.1;
+  /* [주의] 한글 이름이 글자 단위로 끊기지 않게 한다. "무인자율주행택시"처럼 긴 이름은 칸 안에서 줄바꿈된다. */
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.price {
+  font-size: var(--font-size-cell-detail);
+  color: var(--color-text-muted);
+}
+
+/* 모서리 칸은 더 크고 강조색 */
+.corner .name {
+  font-size: var(--font-size-cell-corner);
+}
+
+.corner .icon {
+  color: var(--color-accent);
+}
+
+/* 말은 칸 아래쪽에 나란히. 4명이 한 칸에 있어도 겹치지 않고 줄바꿈된다. */
+.tokens {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: var(--size-owner-bar);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px;
+  pointer-events: none;
+}
+
+/* 주인 표시: 아래쪽 색 막대 */
+.ownerBar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--size-owner-bar);
+}
+
+.owner-red {
+  background: var(--color-player-red);
+}
+.owner-blue {
+  background: var(--color-player-blue);
+}
+.owner-green {
+  background: var(--color-player-green);
+}
+.owner-yellow {
+  background: var(--color-player-yellow);
+}
+
+/* 판이 좁으면(휴대폰) 땅값과 일반 칸 아이콘을 숨기고 이름만 보인다. (작업 06 D-5) */
+@container board (max-width: 560px) {
+  .price {
+    display: none;
+  }
+
+  .cell:not(.corner) .icon {
+    display: none;
+  }
+}
