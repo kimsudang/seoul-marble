@@ -1,6 +1,25 @@
+# 운영체제·편집기
 .DS_Store
+.idea
+.vscode/*
+!.vscode/extensions.json
+*.sw?
+
+# 의존성과 빌드 결과물
 node_modules/
+dist/
+dist-ssr/
+
+# 로그
+*.log
+npm-debug.log*
+
+# 민감 정보 (AGENTS.md 8장)
 .env
 .env.*
+!.env.example
+*.local
+
+# AI 도구 개인 상태
 .bkit/
 .claude/settings.local.json

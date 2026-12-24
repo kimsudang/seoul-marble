@@ -1,0 +1,13 @@
+/* 최상위 화면 레이아웃. 지금은 제목만 가운데에 보여준다. */
+.app {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-large);
+}
+
+.title {
+  margin: 0;
+  font-size: 2rem;
+}
