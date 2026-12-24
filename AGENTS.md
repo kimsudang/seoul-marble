@@ -81,7 +81,7 @@ CLAUDE.md는 이 파일을 가져다 쓰므로, **규칙은 이 파일에만 작
   - oxlint 규칙(`no-restricted-imports`)이 자동으로 검사합니다. (`.oxlintrc.json`)
 - 테스트 파일은 **대상 파일 바로 옆**에 둡니다. (`board.ts` 옆 `board.test.ts`, D-2)
 - 컴포넌트 스타일은 같은 이름의 CSS Module로 둡니다. (`GameBoard.tsx` 옆 `GameBoard.module.css`)
-- 색·간격·글꼴 값은 `src/styles/global.css`의 CSS 변수로 모으고, 컴포넌트 CSS는 `var(--...)`로 씁니다.
+- 색·간격·글꼴·테두리·그림자 값은 `src/styles/global.css`의 CSS 변수로 모으고, 컴포넌트 CSS는 `var(--...)`로만 씁니다. 값을 직접 쓰지 않습니다. (나중에 테마 선택 기능을 넣기 위해, B03)
 - 폴더는 **실제로 파일이 생길 때** 만듭니다. 빈 폴더를 미리 만들지 않습니다.
 - 확정된 목록에 없는 새 폴더가 필요하면 먼저 질문합니다.
 
@@ -223,4 +223,5 @@ npm run format:check  # 코드 모양 검사만
   - 원본은 `assets/<묶음 이름>/`에 그대로 두고, 앱에서 쓰는 파일은 **복사해서** 씁니다.
     - 코드에서 import해 쓰는 그림은 `src/` 아래, 파일 주소로 직접 여는 파일(파비콘 등)은 `public/`에 둡니다.
   - 에셋 파일 이름은 영어 소문자와 `-`, `_`로 짓습니다. 이름 변경은 먼저 질문합니다.
-  - [미정] 그림 형식(SVG/PNG), 해상도 기준은 디자인 방향 결정 후 정합니다.
+  - 디자인 방향: **A. 종이 보드게임** (2026-12-25). 시안: https://claude.ai/artifact/4YyA1LAui3ePSeDF7FhmhE
+  - [미정] 그림 형식(SVG/PNG), 해상도 기준 (D02)
