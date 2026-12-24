@@ -78,6 +78,8 @@ export type GameState = {
   owners: readonly (number | null)[];
   /** 마지막 이동에서 낸 통행료. 내지 않았으면 null */
   lastToll: TollPayment | null;
+  /** 이번 도착에서 산 땅의 칸 번호. 화면에서 "샀어요"와 "내 땅이에요"를 구분하려고 둔다. 사지 않았으면 null */
+  lastPurchaseCellIndex: number | null;
   /**
    * 아직 내지 못한 통행료. 현금이 모자라 땅을 파는 중(sellingProperty)일 때만 값이 있다.
    * [결정] 빚으로 남기지 않는다. 현금이 모일 때까지 한 푼도 내지 않고 기다렸다가, 모이면 한 번에 낸다. (작업 05 D-2)

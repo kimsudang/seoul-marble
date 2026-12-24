@@ -1,0 +1,69 @@
+.controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-small);
+  width: 100%;
+  padding: var(--space-small);
+  text-align: center;
+}
+
+.dice {
+  display: flex;
+  gap: var(--space-small);
+}
+
+.messages {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-tiny);
+}
+
+.message {
+  margin: 0;
+  font-size: var(--font-size-message);
+  word-break: keep-all;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-small);
+}
+
+/* 시안 A의 둥근 버튼 */
+.primary,
+.secondary {
+  min-height: var(--size-button-min-height);
+  padding: 0 var(--space-medium);
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-control);
+  border: var(--border-width) solid var(--color-line);
+  border-radius: var(--radius-round);
+  cursor: pointer;
+}
+
+.primary {
+  color: var(--color-on-accent);
+  background: var(--color-accent);
+}
+
+.secondary {
+  color: var(--color-text);
+  background: var(--color-surface);
+}
+
+.primary:disabled,
+.secondary:disabled {
+  color: var(--color-surface);
+  background: var(--color-disabled);
+  cursor: not-allowed;
+}
+
+/* 키보드로 이동할 때 어디에 있는지 보이게 */
+.primary:focus-visible,
+.secondary:focus-visible {
+  outline: var(--border-width) solid var(--color-text);
+  outline-offset: var(--border-width-thin);
+}

@@ -17,6 +17,8 @@ type BoardCellProps = {
   cell: Cell;
   cellIndex: number;
   owner: CellOwner | null;
+  /** 강조할 칸인지 (예: 땅 팔기 중 팔 수 있는 내 땅) */
+  isHighlighted?: boolean;
   /** 이 칸에 서 있는 말들 */
   children?: ReactNode;
 };
@@ -25,6 +27,7 @@ export function BoardCell({
   cell,
   cellIndex,
   owner,
+  isHighlighted = false,
   children,
 }: BoardCellProps) {
   // [결정] 칸 자리는 grid-row/grid-column으로 정한다. 칸 번호마다 다른 값이라 CSS 파일이 아니라 style로 넣는다.
@@ -35,6 +38,7 @@ export function BoardCell({
     styles.cell,
     kindClassName(cell),
     isCornerCell(cellIndex) ? styles.corner : "",
+    isHighlighted ? styles.highlighted : "",
   ];
 
   return (

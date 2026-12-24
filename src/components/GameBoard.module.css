@@ -3,10 +3,10 @@
   /* [주의] 칸 안의 글자 크기(cqi 단위)가 이 상자의 너비를 기준으로 계산된다. 이름 "board"는 BoardCell의 @container에서 쓴다. */
   container: board / inline-size;
   position: relative;
-  width: min(
-    100%,
-    var(--size-board-max),
-    calc(100vh - 2 * var(--space-medium))
+  /* 플레이 화면(GameScreen)은 둘레의 플레이어 자리만큼 뺀 크기를 --size-board-frame으로 넘긴다. */
+  width: var(
+    --size-board-frame,
+    min(100%, var(--size-board-max), calc(100vh - 2 * var(--space-medium)))
   );
   aspect-ratio: 1 / 1;
 }

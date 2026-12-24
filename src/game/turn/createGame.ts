@@ -39,6 +39,7 @@ export function createGame(playerNames: readonly string[]): GameState {
     lastMove: null,
     owners: Array.from({ length: BOARD_SIZE }, () => null),
     lastToll: null,
+    lastPurchaseCellIndex: null,
     pendingToll: null,
     lastBankruptcy: null,
     winnerId: null,

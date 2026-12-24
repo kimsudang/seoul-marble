@@ -1,4 +1,4 @@
-/* 최상위 화면 레이아웃. 판을 화면 가운데에 둔다. */
+/* 최상위 화면 레이아웃. 플레이 화면을 가운데에 둔다. */
 .app {
   min-height: 100vh;
   display: flex;
@@ -7,11 +7,8 @@
   padding: var(--space-medium);
 }
 
-/* 판 가운데의 게임 이름 */
-.title {
-  margin: 0;
-  font-family: var(--font-family-display);
-  font-weight: 400;
-  font-size: var(--font-size-board-title);
-  color: var(--color-accent);
+@media (max-width: 720px) {
+  .app {
+    padding: var(--space-small);
+  }
 }
