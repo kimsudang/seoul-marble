@@ -1,6 +1,10 @@
 // 앱 시작점. index.html의 <div id="root">에 React 화면을 붙인다.
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
+// [결정] 글꼴 파일은 패키지로 함께 배포한다. 외부(구글) 서버 요청이 없다. (작업 06 D-2, 라이선스 SIL OFL 1.1)
+//        400.css는 글자 범위별로 나뉜 파일을 등록만 하고, 브라우저는 화면에 나온 글자가 든 조각만 받는다.
+import "@fontsource/jua/400.css";
+import "@fontsource/gowun-dodum/400.css";
 import "./styles/global.css";
 import App from "./App";
 

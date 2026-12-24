@@ -1,0 +1,43 @@
+/* 판 바깥 상자. 정사각형을 유지하며 화면 너비와 높이 중 작은 쪽에 맞춘다. (작업 06 D-5) */
+.boardFrame {
+  /* [주의] 칸 안의 글자 크기(cqi 단위)가 이 상자의 너비를 기준으로 계산된다. 이름 "board"는 BoardCell의 @container에서 쓴다. */
+  container: board / inline-size;
+  position: relative;
+  width: min(
+    100%,
+    var(--size-board-max),
+    calc(100vh - 2 * var(--space-medium))
+  );
+  aspect-ratio: 1 / 1;
+}
+
+/* [결정] 칸 사이 틈(gap)에 판 배경(선 색)이 비쳐 보이게 해서 테두리를 그린다.
+         칸마다 테두리를 주면 이웃한 칸의 선이 겹쳐 두 배 굵기가 된다. */
+.board {
+  display: grid;
+  grid-template-columns: 1.5fr repeat(9, 1fr) 1.5fr;
+  grid-template-rows: 1.5fr repeat(9, 1fr) 1.5fr;
+  gap: var(--border-width);
+  width: 100%;
+  height: 100%;
+  padding: var(--border-width);
+  background: var(--color-line);
+  border-radius: var(--radius-large);
+  overflow: hidden;
+}
+
+.cellList {
+  display: contents;
+}
+
+/* 가운데 영역: 격자의 2~10번째 줄과 칸을 차지한다. */
+.center {
+  grid-row: 2 / 11;
+  grid-column: 2 / 11;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-small);
+  background: var(--color-background);
+}

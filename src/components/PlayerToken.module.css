@@ -1,0 +1,29 @@
+/* 말: 진한 색 동그라미 + 굵은 테두리 (시안 A) */
+.token {
+  display: inline-block;
+  width: var(--size-token);
+  height: var(--size-token);
+  border-radius: var(--radius-round);
+  border: var(--border-width-thin) solid var(--color-line);
+}
+
+.red {
+  background: var(--color-player-red);
+}
+
+.blue {
+  background: var(--color-player-blue);
+}
+
+.green {
+  background: var(--color-player-green);
+}
+
+.yellow {
+  background: var(--color-player-yellow);
+}
+
+/* 탈락한 사람의 말 */
+.bankrupt {
+  opacity: 0.35;
+}

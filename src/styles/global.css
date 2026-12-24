@@ -1,20 +1,63 @@
 /* 앱 전체에 적용되는 기본 스타일과 테마 값.
-   [결정] 색·간격·글꼴은 CSS 변수로 이곳에 모은다. 컴포넌트 CSS는 값을 직접 쓰지 않고 var(--...)로 가져다 쓴다.
-          디자인을 바꿀 때 이 파일만 고치면 되도록. (docs/결정사항.md T01 스타일)
-   [미정] 아래 값은 모두 임시다. 디자인 방향(D01)이 정해지면 바꾼다. */
+   [결정] 색·간격·글꼴·테두리는 CSS 변수로 이곳에 모은다. 컴포넌트 CSS는 값을 직접 쓰지 않고 var(--...)로 가져다 쓴다.
+          디자인을 바꿀 때 이 파일만 고치면 되도록. 나중에 테마 선택(B03)은 이 변수들을 바꿔 끼우는 방식으로 한다.
+   [결정] 값은 시안 A "종이 보드게임"을 따른다. (docs/결정사항.md D01, 시안 https://claude.ai/artifact/4YyA1LAui3ePSeDF7FhmhE) */
 :root {
-  --color-background: #f7f3ea;
-  --color-surface: #ffffff;
-  --color-text: #2b2b2b;
-  --color-text-muted: #6b6b6b;
-  --color-accent: #2f6fde;
+  /* 종이 */
+  --color-background: #f1e7d3;
+  --color-surface: #fbf6ec;
+  --color-surface-muted: #eadbc0;
+  --color-text: #3b2f25;
+  --color-text-muted: #5c4a3a;
+  --color-accent: #b5462f;
+  --color-line: #3b2f25;
+
+  /* 자치구 가격대 띠 (1 가장 쌈 → 8 가장 비쌈). 말 색과 헷갈리지 않게 옅게 둔다. (작업 06 D-3) */
+  --color-tier-1: #9cc3a6;
+  --color-tier-2: #c4d98f;
+  --color-tier-3: #a9d3e6;
+  --color-tier-4: #8fb0de;
+  --color-tier-5: #f2d36b;
+  --color-tier-6: #f2b06b;
+  --color-tier-7: #eea5b8;
+  --color-tier-8: #e3836f;
+  /* 랜드마크 띠 */
+  --color-landmark: #c9a7e0;
+
+  /* 플레이어 말. 진하게 둔다. (작업 06 D-4)
+     [미정] 고를 수 있는 색의 종류와 개수는 시작 화면(작업 08)에서 정한다. */
+  --color-player-red: #b5462f;
+  --color-player-blue: #3e6fb0;
+  --color-player-green: #3f8a4f;
+  --color-player-yellow: #d9a520;
 
   --space-small: 8px;
   --space-medium: 16px;
   --space-large: 32px;
 
+  --border-width: 3px;
+  --border-width-thin: 2px;
+  --radius-large: 14px;
+  --radius-round: 999px;
+
+  /* 판 안의 글자 크기. cqi = 판 너비의 1%. 판이 줄어들면 글자도 같이 줄어든다. (작업 06 D-5)
+     [주의] cqi는 container-type이 지정된 상자(GameBoard의 .boardFrame) 안에서만 판 기준으로 계산된다. */
+  --font-size-board-title: clamp(20px, 6cqi, 56px);
+  --font-size-cell-name: clamp(9px, 1.7cqi, 17px);
+  --font-size-cell-corner: clamp(11px, 2.4cqi, 24px);
+  --font-size-cell-detail: clamp(8px, 1.3cqi, 13px);
+  --size-cell-band: 18%;
+  --size-cell-icon: clamp(14px, 3.4cqi, 36px);
+  --size-token: clamp(10px, 2.2cqi, 22px);
+  --size-owner-bar: clamp(3px, 0.7cqi, 7px);
+  --size-board-max: 960px;
+
+  /* 글꼴. 파일은 @fontsource 패키지로 함께 배포한다. (작업 06 D-2) */
+  --font-family-display:
+    "Jua", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   --font-family-base:
-    system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    "Gowun Dodum", system-ui, -apple-system, "Apple SD Gothic Neo",
+    "Malgun Gothic", sans-serif;
 
   font-family: var(--font-family-base);
   color: var(--color-text);

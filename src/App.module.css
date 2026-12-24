@@ -1,13 +1,17 @@
-/* 최상위 화면 레이아웃. 지금은 제목만 가운데에 보여준다. */
+/* 최상위 화면 레이아웃. 판을 화면 가운데에 둔다. */
 .app {
   min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: var(--space-large);
+  padding: var(--space-medium);
 }
 
+/* 판 가운데의 게임 이름 */
 .title {
   margin: 0;
-  font-size: 2rem;
+  font-family: var(--font-family-display);
+  font-weight: 400;
+  font-size: var(--font-size-board-title);
+  color: var(--color-accent);
 }
