@@ -9,6 +9,7 @@ import { isProperty } from "../board/cellTypes";
 import { calculateToll, SALARY } from "../board/economy";
 import { isDouble, isValidDice } from "./dice";
 import type {
+  Bankruptcy,
   DicePair,
   GameAction,
   GameState,
@@ -34,6 +35,8 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       return handleEndTurn(state);
     case "buyProperty":
       return handleBuyProperty(state);
+    case "sellProperty":
+      return handleSellProperty(state, action.cellIndex);
   }
 }
 
@@ -64,6 +67,31 @@ export function canBuyProperty(state: GameState): boolean {
     return false;
   }
   return player.cash >= cell.price;
+}
+
+/** 통행료를 마련하려고 이 칸을 팔 수 있는지. 땅을 파는 중이고, 내 땅일 때만 true. */
+export function canSellProperty(state: GameState, cellIndex: number): boolean {
+  if (state.phase !== "sellingProperty") {
+    return false;
+  }
+  const player = state.players[state.currentPlayerIndex];
+  return state.owners[cellIndex] === player.id;
+}
+
+/**
+ * 총자산 = 현금 + 가진 땅의 땅값 합계. (docs/결정사항.md G07)
+ * 땅을 땅값 전액에 팔 수 있으므로, "땅을 다 팔면 모을 수 있는 돈"과 같다.
+ */
+export function calculateTotalAssets(
+  state: GameState,
+  playerId: number,
+): number {
+  const player = findPlayer(state.players, playerId);
+  let total = player.cash;
+  for (const cellIndex of propertiesOwnedBy(state, playerId)) {
+    total += priceOf(cellIndex);
+  }
+  return total;
 }
 
 /** 플레이어가 가진 땅의 칸 번호 목록 (판 순서대로) */
@@ -151,9 +179,12 @@ function handleRollDice(state: GameState, dice: DicePair): GameState {
 }
 
 /**
- * 현재 플레이어가 남의 땅에 서 있으면 주인에게 통행료를 옮긴다.
+ * 현재 플레이어가 남의 땅에 서 있으면 통행료를 처리한다.
  * [결정] 도착하면 자동으로 낸다. 고를 것이 없는 일이라 버튼을 누르게 하지 않는다. (작업 04 D-1)
- * [미정] 돈이 모자라도 전액을 내고 현금이 0 아래로 내려가게 둔다. 파산 처리는 작업 05에서 정한다. (작업 04 D-2, G06)
+ * 현금이 모자라면 (docs/결정사항.md G06)
+ * - 땅을 다 팔면 낼 수 있다 → 땅을 파는 단계로 (sellingProperty)
+ * - 땅을 다 팔아도 못 낸다 → 바로 파산
+ *   [결정] 땅값 전액에 팔기 때문에 미리 정확히 계산된다. 결과가 같은데 하나씩 팔게 하면 클릭만 늘어난다. (작업 05 D-1)
  */
 function payTollIfNeeded(state: GameState): GameState {
   const payer = state.players[state.currentPlayerIndex];
@@ -165,25 +196,126 @@ function payTollIfNeeded(state: GameState): GameState {
     return state;
   }
 
-  const owner = findPlayer(state.players, ownerId);
-  const amount = calculateToll(cell.price);
   const toll: TollPayment = {
     cellIndex: payer.position,
     payerId: payer.id,
     ownerId,
-    amount,
+    amount: calculateToll(cell.price),
   };
+
+  if (payer.cash >= toll.amount) {
+    return transferToll(state, toll);
+  }
+  if (calculateTotalAssets(state, payer.id) >= toll.amount) {
+    return { ...state, phase: "sellingProperty", pendingToll: toll };
+  }
+  return declareBankruptcy(state, toll);
+}
+
+/** 통행료를 내는 사람에게서 주인에게 옮기고, 낸 기록을 남긴다. */
+function transferToll(state: GameState, toll: TollPayment): GameState {
+  const payer = findPlayer(state.players, toll.payerId);
+  const owner = findPlayer(state.players, toll.ownerId);
 
   // 1. 내는 사람의 돈을 줄이고 2. 주인의 돈을 늘린다.
   const afterPayer = updatePlayer(state.players, {
     ...payer,
-    cash: payer.cash - amount,
+    cash: payer.cash - toll.amount,
   });
   const afterOwner = updatePlayer(afterPayer, {
     ...owner,
-    cash: owner.cash + amount,
+    cash: owner.cash + toll.amount,
   });
   return { ...state, players: afterOwner, lastToll: toll };
+}
+
+/**
+ * 땅 하나를 은행에 팔고, 현금이 통행료만큼 모이면 바로 낸다.
+ * [결정] 다 모이면 따로 "내기" 버튼 없이 자동으로 내고 도착 단계(moved)로 돌아간다. (작업 05 D-4)
+ *        더블이었다면 canRollAgain이 그대로 남아 있어 다시 굴릴 수 있다.
+ */
+function handleSellProperty(state: GameState, cellIndex: number): GameState {
+  if (!canSellProperty(state, cellIndex) || state.pendingToll === null) {
+    return state;
+  }
+  const seller = state.players[state.currentPlayerIndex];
+
+  // 1. 땅값 전액을 받고 땅은 주인 없음으로 (docs/결정사항.md G06)
+  const afterSale: GameState = {
+    ...state,
+    players: updatePlayer(state.players, {
+      ...seller,
+      cash: seller.cash + priceOf(cellIndex),
+    }),
+    owners: releaseCell(state.owners, cellIndex),
+  };
+
+  // 2. 아직 모자라면 계속 판다.
+  const sellerAfterSale = afterSale.players[state.currentPlayerIndex];
+  if (sellerAfterSale.cash < state.pendingToll.amount) {
+    return afterSale;
+  }
+
+  // 3. 모였으면 통행료를 내고 도착 단계로 돌아간다.
+  const afterPayment = transferToll(afterSale, state.pendingToll);
+  return { ...afterPayment, phase: "moved", pendingToll: null };
+}
+
+/**
+ * 땅을 다 팔아도 통행료를 못 낼 때 파산시킨다. (docs/결정사항.md G06)
+ * 1. 가진 땅을 모두 은행에 판 돈 + 현금을 전부 통행료를 받을 사람에게 준다.
+ * 2. 가진 땅은 모두 주인 없음으로 돌아간다.
+ * 3. 탈락 표시를 한다.
+ * 4. 한 명만 남으면 게임 끝, 아니면 다음 사람 차례 (더블이었어도 차례가 끝난다)
+ */
+function declareBankruptcy(state: GameState, toll: TollPayment): GameState {
+  const bankrupt = findPlayer(state.players, toll.payerId);
+  const creditor = findPlayer(state.players, toll.ownerId);
+  const amountPaid = calculateTotalAssets(state, bankrupt.id);
+
+  // 1. 남은 돈 전부를 받을 사람에게
+  const afterBankrupt = updatePlayer(state.players, {
+    ...bankrupt,
+    cash: 0,
+    isBankrupt: true,
+  });
+  const afterCreditor = updatePlayer(afterBankrupt, {
+    ...creditor,
+    cash: creditor.cash + amountPaid,
+  });
+
+  // 2. 가진 땅은 모두 주인 없음으로
+  const owners = state.owners.map((ownerId) =>
+    ownerId === bankrupt.id ? null : ownerId,
+  );
+
+  const bankruptcy: Bankruptcy = {
+    playerId: bankrupt.id,
+    creditorId: creditor.id,
+    amountPaid,
+  };
+  const afterBankruptcy: GameState = {
+    ...state,
+    players: afterCreditor,
+    owners,
+    pendingToll: null,
+  };
+
+  // 4. 한 명만 남았으면 게임 끝
+  const survivors = afterCreditor.filter((player) => !player.isBankrupt);
+  if (survivors.length === 1) {
+    return {
+      ...afterBankruptcy,
+      phase: "finished",
+      canRollAgain: false,
+      lastBankruptcy: bankruptcy,
+      winnerId: survivors[0].id,
+    };
+  }
+  return {
+    ...advanceToNextPlayer(afterBankruptcy),
+    lastBankruptcy: bankruptcy,
+  };
 }
 
 function handleBuyProperty(state: GameState): GameState {
@@ -214,10 +346,24 @@ function handleEndTurn(state: GameState): GameState {
   if (!canEndTurn(state)) {
     return state;
   }
+  return { ...advanceToNextPlayer(state), lastBankruptcy: null };
+}
 
-  // 마지막 사람 다음은 첫 사람이고, 이때 전원이 한 번씩 마쳤으므로 턴이 1 늘어난다. (G04a)
-  const nextIndex = (state.currentPlayerIndex + 1) % state.players.length;
-  const completedRound = nextIndex === 0;
+/**
+ * 다음 살아있는 사람에게 차례를 넘긴다. 탈락한 사람은 건너뛴다.
+ * 배열 끝을 지나 앞으로 돌아오면 전원이 한 번씩 마친 것이므로 턴이 1 늘어난다. (G04a)
+ * [주의] 살아있는 사람이 2명 이상일 때만 부른다. (1명이면 게임이 끝나 있어야 한다)
+ */
+function advanceToNextPlayer(state: GameState): GameState {
+  const playerCount = state.players.length;
+  let nextIndex = state.currentPlayerIndex;
+  let completedRound = false;
+  do {
+    nextIndex = (nextIndex + 1) % playerCount;
+    if (nextIndex === 0) {
+      completedRound = true;
+    }
+  } while (state.players[nextIndex].isBankrupt);
 
   return {
     ...state,
@@ -230,6 +376,23 @@ function handleEndTurn(state: GameState): GameState {
     lastMove: null,
     lastToll: null,
   };
+}
+
+/** 살 수 있는 칸의 땅값. 살 수 없는 칸이면 코드의 실수이므로 오류를 던진다. */
+function priceOf(cellIndex: number): number {
+  const cell = BOARD[cellIndex];
+  if (!isProperty(cell)) {
+    throw new Error(`${cellIndex}번 칸은 땅이 아닙니다.`);
+  }
+  return cell.price;
+}
+
+/** 한 칸의 주인을 없앤 새 주인 목록 */
+function releaseCell(
+  owners: readonly (number | null)[],
+  cellIndex: number,
+): (number | null)[] {
+  return owners.map((ownerId, index) => (index === cellIndex ? null : ownerId));
 }
 
 /** id로 플레이어를 찾는다. 없으면 코드의 실수이므로 오류를 던진다. */
