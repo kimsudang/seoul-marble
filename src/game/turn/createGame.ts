@@ -1,5 +1,6 @@
 // 플레이어 이름으로 게임 시작 상태를 만든다.
 
+import { BOARD_SIZE } from "../board/board";
 import { STARTING_CASH } from "../board/economy";
 import type { GameState } from "./gameTypes";
 
@@ -35,5 +36,7 @@ export function createGame(playerNames: readonly string[]): GameState {
     canRollAgain: false,
     lastRoll: null,
     lastMove: null,
+    owners: Array.from({ length: BOARD_SIZE }, () => null),
+    lastToll: null,
   };
 }
