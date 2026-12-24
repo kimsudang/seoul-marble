@@ -8,9 +8,11 @@ describe("gameInfo", () => {
     expect(GAME_TITLE.trim().length).toBeGreaterThan(0);
   });
 
-  it("기존 상용 게임과 비슷한 이름을 제목으로 쓰지 않는다", () => {
+  it("기존 상용 게임의 이름을 그대로 쓰지 않는다", () => {
     // AGENTS.md 9장 독창성 원칙을 코드로 확인한다.
-    expect(GAME_TITLE).not.toContain("마블");
-    expect(GAME_TITLE).not.toContain("부루");
+    // [결정] 처음에는 "마블"·"부루"가 들어가면 실패하도록 했으나, 사용자가 정식 이름을 "서울마불"로 정해
+    //        기존 상표 이름 자체("부루마불", "부루마블")를 쓰지 않는지만 확인하도록 바꿨다. (G09)
+    expect(GAME_TITLE).not.toContain("부루마불");
+    expect(GAME_TITLE).not.toContain("부루마블");
   });
 });
