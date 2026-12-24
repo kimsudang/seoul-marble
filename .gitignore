@@ -23,3 +23,6 @@ npm-debug.log*
 # AI 도구 개인 상태
 .bkit/
 .claude/settings.local.json
+
+# 외부 원본 자료 (이용 조건 확인 전에는 올리지 않음, assets/CREDITS.md)
+assets/data/
