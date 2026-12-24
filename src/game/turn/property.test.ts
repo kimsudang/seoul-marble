@@ -195,3 +195,14 @@ describe("propertiesOwnedBy", () => {
     expect(propertiesOwnedBy(state, 0)).toEqual([5]);
   });
 });
+
+describe("산 땅 기록 (화면 안내용)", () => {
+  it("사면 산 칸 번호가 남고, 다시 굴리거나 차례가 바뀌면 지워진다", () => {
+    let state = buy(roll(createGame(["가", "나"]), [1, 1])); // 2 금천구
+    expect(state.lastPurchaseCellIndex).toBe(2);
+    state = roll(state, [1, 2]);
+    expect(state.lastPurchaseCellIndex).toBeNull();
+    state = endTurn(state);
+    expect(state.lastPurchaseCellIndex).toBeNull();
+  });
+});

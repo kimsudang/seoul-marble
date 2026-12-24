@@ -1,0 +1,43 @@
+/* 플레이 화면 배치: 판을 가운데, 플레이어 자리를 위·아래·왼쪽·오른쪽에. (작업 07 3장, D-1)
+   자리 이름(top/left/right/bottom)은 PlayerPanel.module.css의 grid-area와 같다. */
+.screen {
+  display: grid;
+  grid-template-areas:
+    ". top ."
+    "left board right"
+    ". bottom .";
+  grid-template-columns: var(--size-panel-side) auto var(--size-panel-side);
+  grid-template-rows: var(--size-panel-top) auto var(--size-panel-top);
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-medium);
+
+  /* 판 크기 = 화면에서 둘레 자리와 틈을 뺀 정사각형. GameBoard가 이 값을 읽는다. */
+  --size-board-frame: min(
+    100vw - 2 * var(--size-panel-side) - 4 * var(--space-medium),
+    100vh - 2 * var(--size-panel-top) - 4 * var(--space-medium),
+    var(--size-board-max)
+  );
+}
+
+.board {
+  display: flex;
+  justify-content: center;
+}
+
+/* 휴대폰: 판을 화면 너비에 맞추고, 왼쪽·위 자리는 판 위로, 오른쪽·아래 자리는 판 아래로 (작업 07 3장)
+   [주의] 미디어 쿼리 안에서는 CSS 변수를 쓸 수 없어 720px를 직접 쓴다. PlayerPanel.module.css와 같은 값이다. */
+@media (max-width: 720px) {
+  .screen {
+    grid-template-areas:
+      "top"
+      "left"
+      "board"
+      "right"
+      "bottom";
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    gap: var(--space-small);
+    --size-board-frame: calc(100vw - 2 * var(--space-small));
+  }
+}

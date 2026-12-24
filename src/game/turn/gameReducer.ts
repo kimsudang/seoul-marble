@@ -145,6 +145,7 @@ function handleRollDice(state: GameState, dice: DicePair): GameState {
       lastRoll: dice,
       lastMove: move,
       lastToll: null,
+      lastPurchaseCellIndex: null,
     };
   }
 
@@ -172,6 +173,7 @@ function handleRollDice(state: GameState, dice: DicePair): GameState {
     lastRoll: dice,
     lastMove: move,
     lastToll: null,
+    lastPurchaseCellIndex: null,
   };
 
   // 4. 도착한 칸이 남의 땅이면 통행료를 낸다.
@@ -339,6 +341,7 @@ function handleBuyProperty(state: GameState): GameState {
       cash: player.cash - cell.price,
     }),
     owners,
+    lastPurchaseCellIndex: player.position,
   };
 }
 
@@ -375,6 +378,7 @@ function advanceToNextPlayer(state: GameState): GameState {
     lastRoll: null,
     lastMove: null,
     lastToll: null,
+    lastPurchaseCellIndex: null,
   };
 }
 

@@ -5,7 +5,8 @@
   flex-direction: column;
   min-width: 0;
   min-height: 0;
-  overflow: hidden;
+  /* [주의] 칸에는 overflow: hidden을 주지 않는다. 말이 이웃 칸에서 미끄러져 들어올 때(layoutId) 잘려 보이기 때문.
+            글자가 넘치지 않게 하는 일은 .content가 맡는다. */
   list-style: none;
   background: var(--color-surface);
 }
@@ -14,6 +15,11 @@
 .vehicle,
 .special {
   background: var(--color-surface-muted);
+}
+
+/* 강조된 칸 (땅 팔기 중 팔 수 있는 내 땅). 안쪽 테두리로 표시해 칸 크기는 그대로 둔다. */
+.highlighted {
+  box-shadow: inset 0 0 0 var(--border-width) var(--color-accent);
 }
 
 /* 가격대 띠 */
@@ -54,12 +60,13 @@
 .content {
   flex: 1 1 auto;
   min-height: 0;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2px;
-  padding: 2px;
+  gap: var(--space-hairline);
+  padding: var(--space-hairline);
   text-align: center;
 }
 
@@ -101,8 +108,10 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 2px;
+  gap: var(--space-hairline);
   pointer-events: none;
+  /* 움직이는 말이 이웃 칸들 위로 지나가게 한다 */
+  z-index: 1;
 }
 
 /* 주인 표시: 아래쪽 색 막대 */

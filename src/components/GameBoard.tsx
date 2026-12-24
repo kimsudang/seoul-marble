@@ -15,11 +15,33 @@ type GameBoardProps = {
   state: GameState;
   /** 플레이어 id 순서대로 말 색. 시작 화면에서 고른 색이 들어온다. (작업 08) */
   playerColors: readonly PlayerColorId[];
-  /** 판 가운데에 넣을 내용 (제목, 나중에 주사위 버튼) */
+  /**
+   * 플레이어 id 순서대로 말을 그릴 칸. 없으면 상태의 위치를 쓴다.
+   * 이동 애니메이션 중에는 규칙 위치가 아니라 "지금 보이는 위치"가 들어온다. (useAnimatedPositions)
+   */
+  tokenPositions?: readonly number[];
+  /** 차례 표시를 할지. 확인용 화면처럼 차례가 의미 없으면 false */
+  showsCurrentPlayer?: boolean;
+  /** 강조할 칸 번호들 (땅 팔기 중 팔 수 있는 내 땅) */
+  highlightedCells?: readonly number[];
+  /** 판 가운데에 넣을 내용 (제목, 주사위와 버튼) */
   center?: ReactNode;
 };
 
-export function GameBoard({ state, playerColors, center }: GameBoardProps) {
+export function GameBoard({
+  state,
+  playerColors,
+  tokenPositions,
+  showsCurrentPlayer = false,
+  highlightedCells = [],
+  center,
+}: GameBoardProps) {
+  const positions =
+    tokenPositions ?? state.players.map((player) => player.position);
+  const currentPlayerId = showsCurrentPlayer
+    ? state.players[state.currentPlayerIndex].id
+    : null;
+
   return (
     <div className={styles.boardFrame}>
       <div className={styles.board}>
@@ -31,8 +53,20 @@ export function GameBoard({ state, playerColors, center }: GameBoardProps) {
               cell={cell}
               cellIndex={cellIndex}
               owner={ownerOf(state, playerColors, cellIndex)}
+              isHighlighted={highlightedCells.includes(cellIndex)}
             >
-              {tokensOn(state, playerColors, cellIndex)}
+              {state.players
+                .filter((player) => positions[player.id] === cellIndex)
+                .map((player) => (
+                  <PlayerToken
+                    key={player.id}
+                    playerId={player.id}
+                    playerName={player.name}
+                    colorId={playerColors[player.id]}
+                    isBankrupt={player.isBankrupt}
+                    isCurrent={player.id === currentPlayerId}
+                  />
+                ))}
             </BoardCell>
           ))}
         </ol>
@@ -52,21 +86,4 @@ function ownerOf(
     return null;
   }
   return { name: state.players[ownerId].name, colorId: playerColors[ownerId] };
-}
-
-function tokensOn(
-  state: GameState,
-  playerColors: readonly PlayerColorId[],
-  cellIndex: number,
-): ReactNode[] {
-  return state.players
-    .filter((player) => player.position === cellIndex)
-    .map((player) => (
-      <PlayerToken
-        key={player.id}
-        playerName={player.name}
-        colorId={playerColors[player.id]}
-        isBankrupt={player.isBankrupt}
-      />
-    ));
 }

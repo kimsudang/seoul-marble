@@ -11,6 +11,9 @@
   --color-text-muted: #5c4a3a;
   --color-accent: #b5462f;
   --color-line: #3b2f25;
+  --color-die: #ffffff;
+  --color-on-accent: #fbf6ec;
+  --color-disabled: #b9ab95;
 
   /* 자치구 가격대 띠 (1 가장 쌈 → 8 가장 비쌈). 말 색과 헷갈리지 않게 옅게 둔다. (작업 06 D-3) */
   --color-tier-1: #9cc3a6;
@@ -31,6 +34,8 @@
   --color-player-green: #3f8a4f;
   --color-player-yellow: #d9a520;
 
+  --space-hairline: 2px;
+  --space-tiny: 4px;
   --space-small: 8px;
   --space-medium: 16px;
   --space-large: 32px;
@@ -38,6 +43,7 @@
   --border-width: 3px;
   --border-width-thin: 2px;
   --radius-large: 14px;
+  --radius-medium: 12px;
   --radius-round: 999px;
 
   /* 판 안의 글자 크기. cqi = 판 너비의 1%. 판이 줄어들면 글자도 같이 줄어든다. (작업 06 D-5)
@@ -51,6 +57,17 @@
   --size-token: clamp(10px, 2.2cqi, 22px);
   --size-owner-bar: clamp(3px, 0.7cqi, 7px);
   --size-board-max: 960px;
+  --size-die: clamp(32px, 7cqi, 64px);
+  --font-size-control: clamp(12px, 2cqi, 18px);
+  --font-size-message: clamp(11px, 1.8cqi, 16px);
+  --size-button-min-height: 40px;
+
+  /* 플레이 화면: 판 둘레의 플레이어 정보 자리 */
+  --size-panel-side: 170px;
+  --size-panel-top: 84px;
+  --size-panel-dot: 18px;
+  --font-size-panel-name: 18px;
+  --font-size-panel-detail: 14px;
 
   /* 글꼴. 파일은 @fontsource 패키지로 함께 배포한다. (작업 06 D-2) */
   --font-family-display:
