@@ -4,6 +4,7 @@
 import { m } from "motion/react";
 import { PLAYER_COLOR_NAMES, type PlayerColorId } from "./playerColors";
 import styles from "./PlayerToken.module.css";
+import playerColorStyles from "./playerColors.module.css";
 
 type PlayerTokenProps = {
   playerId: number;
@@ -30,7 +31,7 @@ export function PlayerToken({
 }: PlayerTokenProps) {
   const className = [
     styles.token,
-    styles[colorId],
+    playerColorStyles[colorId],
     isBankrupt ? styles.bankrupt : "",
   ].join(" ");
   const label = isBankrupt

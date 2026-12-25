@@ -2,6 +2,7 @@
 // 플레이 화면 테스트: 버튼을 누르면 게임이 진행되고, 할 수 없는 일의 버튼은 보이지 않거나 꺼져 있는지.
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
+import { createGame } from "../game/turn/createGame";
 import type { DicePair } from "../game/turn/gameTypes";
 import { GameScreen } from "./GameScreen";
 import { DEFAULT_PLAYER_COLORS } from "./playerColors";
@@ -14,12 +15,24 @@ function fixedDice(rolls: DicePair[]): () => DicePair {
   return () => rolls[index++];
 }
 
+/** 테스트용 기본 속성: 이름 목록으로 새 게임 */
+function screenProps(names: string[]) {
+  return {
+    settings: {
+      playerNames: names,
+      playerColors: DEFAULT_PLAYER_COLORS.slice(0, names.length),
+    },
+    initialState: createGame(names),
+    onStateChange: () => {},
+    onShowResult: () => {},
+    onQuit: () => {},
+  };
+}
+
 function renderGame(rolls: DicePair[], names = ["철수", "영희"]) {
   render(
     <GameScreen
-      playerNames={names}
-      playerColors={DEFAULT_PLAYER_COLORS}
-      onRestart={() => {}}
+      {...screenProps(names)}
       rollDice={fixedDice(rolls)}
       moveStepMs={0}
     />,
@@ -68,9 +81,7 @@ describe("GameScreen", () => {
   it("말이 움직이는 동안에는 버튼이 꺼져 있다", () => {
     render(
       <GameScreen
-        playerNames={["철수", "영희"]}
-        playerColors={DEFAULT_PLAYER_COLORS}
-        onRestart={() => {}}
+        {...screenProps(["철수", "영희"])}
         rollDice={() => [1, 2]}
         moveStepMs={10_000}
       />,
@@ -89,5 +100,13 @@ describe("GameScreen", () => {
       await screen.findByRole("button", { name: "한 번 더 굴리기" }),
     ).toBeTruthy();
     expect(screen.queryByRole("button", { name: /다음 사람/ })).toBeNull();
+  });
+
+  it("그만하기를 누르면 확인 상자가 뜨고, 계속하기를 누르면 닫힌다", () => {
+    renderGame([]);
+    fireEvent.click(screen.getByRole("button", { name: "그만하기" }));
+    expect(screen.getByRole("alertdialog")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "계속하기" }));
+    expect(screen.queryByRole("alertdialog")).toBeNull();
   });
 });

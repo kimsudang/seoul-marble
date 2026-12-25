@@ -1,0 +1,145 @@
+.screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-large);
+  width: min(100%, var(--size-setup-max));
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-small);
+  text-align: center;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-family-display);
+  font-weight: 400;
+  font-size: var(--font-size-screen-title);
+  color: var(--color-accent);
+}
+
+.tagline {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.continueBox {
+  display: flex;
+  align-items: center;
+  gap: var(--space-medium);
+  padding: var(--space-small) var(--space-medium);
+  background: var(--color-surface);
+  border: var(--border-width) solid var(--color-accent);
+  border-radius: var(--radius-large);
+}
+
+.continueText {
+  margin: 0;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-medium);
+  width: 100%;
+}
+
+.heading {
+  margin: 0;
+  font-family: var(--font-family-display);
+  font-weight: 400;
+  font-size: var(--font-size-section-heading);
+}
+
+.countCards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-medium);
+}
+
+.players {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-small);
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.playerRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-medium);
+  padding: var(--space-small) var(--space-medium);
+  background: var(--color-surface);
+  border: var(--border-width) solid var(--color-line);
+  border-radius: var(--radius-large);
+}
+
+.nameInput {
+  width: var(--size-name-input);
+  min-height: var(--size-button-min-height);
+  padding: 0 var(--space-small);
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-panel-name);
+  color: var(--color-text);
+  background: var(--color-background);
+  border: var(--border-width-thin) solid var(--color-line);
+  border-radius: var(--radius-medium);
+}
+
+.colors {
+  display: flex;
+  gap: var(--space-small);
+}
+
+.colorChoice {
+  width: var(--size-color-choice);
+  height: var(--size-color-choice);
+  padding: 0;
+  background: var(--player-color);
+  border: var(--border-width-thin) solid var(--color-line);
+  border-radius: var(--radius-round);
+  cursor: pointer;
+}
+
+/* 고른 색: 굵은 바깥 고리 */
+.colorChoice[aria-checked="true"] {
+  box-shadow:
+    0 0 0 var(--border-width-thin) var(--color-surface),
+    0 0 0 calc(2 * var(--border-width)) var(--color-line);
+}
+
+/* 다른 사람이 고른 색 */
+.colorChoice:disabled {
+  opacity: 0.2;
+  cursor: not-allowed;
+}
+
+.colorChoice:focus-visible,
+.primary:focus-visible,
+.nameInput:focus-visible {
+  outline: var(--border-width) solid var(--color-text);
+  outline-offset: var(--border-width-thin);
+}
+
+.primary {
+  min-height: var(--size-button-min-height);
+  padding: 0 var(--space-large);
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-panel-name);
+  color: var(--color-on-accent);
+  background: var(--color-accent);
+  border: var(--border-width) solid var(--color-line);
+  border-radius: var(--radius-round);
+  cursor: pointer;
+}

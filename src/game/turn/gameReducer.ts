@@ -280,6 +280,7 @@ function declareBankruptcy(state: GameState, toll: TollPayment): GameState {
     ...bankrupt,
     cash: 0,
     isBankrupt: true,
+    eliminatedOrder: countEliminated(state.players) + 1,
   });
   const afterCreditor = updatePlayer(afterBankrupt, {
     ...creditor,
@@ -380,6 +381,11 @@ function advanceToNextPlayer(state: GameState): GameState {
     lastToll: null,
     lastPurchaseCellIndex: null,
   };
+}
+
+/** 지금까지 탈락한 사람 수 */
+function countEliminated(players: readonly Player[]): number {
+  return players.filter((player) => player.isBankrupt).length;
 }
 
 /** 살 수 있는 칸의 땅값. 살 수 없는 칸이면 코드의 실수이므로 오류를 던진다. */

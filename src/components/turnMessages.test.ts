@@ -70,7 +70,7 @@ describe("describeTurn", () => {
     state = roll(setPlayer(state, 0, { position: 36 }), [3, 4]);
     expect(describeTurn(state)).toEqual([
       "강북구에 도착했어요.",
-      "시작칸을 지나 월급 200만을 받았어요.",
+      "시작칸을 지나 월급 100만을 받았어요.",
       "영희님에게 통행료 12만을 냈어요.",
     ]);
   });

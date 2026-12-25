@@ -1,0 +1,105 @@
+.screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-medium);
+  width: min(100%, var(--size-setup-max));
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-family-display);
+  font-weight: 400;
+  font-size: var(--font-size-screen-title);
+  color: var(--color-accent);
+  text-align: center;
+}
+
+.summary {
+  margin: 0;
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.ranking {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-small);
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rankRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-medium);
+  padding: var(--space-small) var(--space-medium);
+  background: var(--color-surface);
+  border: var(--border-width) solid var(--color-line);
+  border-radius: var(--radius-large);
+}
+
+.winner {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 var(--border-width) var(--color-accent);
+}
+
+.rank {
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-panel-name);
+}
+
+.colorDot {
+  width: var(--size-panel-dot);
+  height: var(--size-panel-dot);
+  flex: 0 0 auto;
+  background: var(--player-color);
+  border: var(--border-width-thin) solid var(--color-line);
+  border-radius: var(--radius-round);
+}
+
+.name {
+  flex: 1 1 auto;
+  font-size: var(--font-size-panel-name);
+}
+
+.detail {
+  font-size: var(--font-size-panel-detail);
+  color: var(--color-text-muted);
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-medium);
+}
+
+.primary,
+.secondary {
+  min-height: var(--size-button-min-height);
+  padding: 0 var(--space-large);
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-panel-name);
+  border: var(--border-width) solid var(--color-line);
+  border-radius: var(--radius-round);
+  cursor: pointer;
+}
+
+.primary {
+  color: var(--color-on-accent);
+  background: var(--color-accent);
+}
+
+.secondary {
+  color: var(--color-text);
+  background: var(--color-surface);
+}
+
+.primary:focus-visible,
+.secondary:focus-visible {
+  outline: var(--border-width) solid var(--color-text);
+  outline-offset: var(--border-width-thin);
+}

@@ -9,7 +9,7 @@ import type { LandmarkId, PriceTier, VehicleId } from "./cellTypes";
 export const STARTING_CASH = 1500;
 
 /** 시작칸을 지나가거나 도착할 때 받는 돈 */
-export const SALARY = 200;
+export const SALARY = 100;
 
 /** 자치구 가격 단계별 땅값 */
 export const DISTRICT_PRICE_BY_TIER: Readonly<Record<PriceTier, number>> = {

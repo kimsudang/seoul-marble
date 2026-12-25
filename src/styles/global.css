@@ -28,11 +28,13 @@
   --color-landmark: #c9a7e0;
 
   /* 플레이어 말. 진하게 둔다. (작업 06 D-4)
-     [미정] 고를 수 있는 색의 종류와 개수는 시작 화면(작업 08)에서 정한다. */
+     시작 화면에서 6색 중 고른다. (작업 08 D-3) */
   --color-player-red: #b5462f;
   --color-player-blue: #3e6fb0;
   --color-player-green: #3f8a4f;
   --color-player-yellow: #d9a520;
+  --color-player-purple: #7b4fa8;
+  --color-player-orange: #d9692b;
 
   --space-hairline: 2px;
   --space-tiny: 4px;
@@ -57,7 +59,8 @@
   --size-token: clamp(10px, 2.2cqi, 22px);
   --size-owner-bar: clamp(3px, 0.7cqi, 7px);
   --size-board-max: 960px;
-  --size-die: clamp(32px, 7cqi, 64px);
+  --size-die: clamp(36px, 7cqi, 64px);
+  --font-size-die: clamp(20px, 4cqi, 36px);
   --font-size-control: clamp(12px, 2cqi, 18px);
   --font-size-message: clamp(11px, 1.8cqi, 16px);
   --size-button-min-height: 40px;
@@ -66,6 +69,15 @@
   --size-panel-side: 170px;
   --size-panel-top: 84px;
   --size-panel-dot: 18px;
+
+  /* 시작·순서·결과 화면 */
+  --size-setup-max: 640px;
+  --size-count-preview: 72px;
+  --size-name-input: 180px;
+  --size-color-choice: 30px;
+  --font-size-screen-title: 48px;
+  --font-size-section-heading: 22px;
+  --color-overlay: rgb(59 47 37 / 45%);
   --font-size-panel-name: 18px;
   --font-size-panel-detail: 14px;
 

@@ -5,22 +5,8 @@
   height: var(--size-token);
   border-radius: var(--radius-round);
   border: var(--border-width-thin) solid var(--color-line);
-}
-
-.red {
-  background: var(--color-player-red);
-}
-
-.blue {
-  background: var(--color-player-blue);
-}
-
-.green {
-  background: var(--color-player-green);
-}
-
-.yellow {
-  background: var(--color-player-yellow);
+  /* 색은 playerColors.module.css의 색 클래스가 --player-color로 넘겨준다 */
+  background: var(--player-color);
 }
 
 /* 탈락한 사람의 말 */
