@@ -30,7 +30,7 @@ type TurnControlsProps = {
   onBuy: () => void;
   onEndTurn: () => void;
   onSell: (cellIndex: number) => void;
-  onRestart: () => void;
+  onShowResult: () => void;
 };
 
 /** 주사위가 출발하는 곳: 자리 쪽으로 판 밖까지 떨어진 거리 (px) */
@@ -50,7 +50,7 @@ export function TurnControls({
   onBuy,
   onEndTurn,
   onSell,
-  onRestart,
+  onShowResult,
 }: TurnControlsProps) {
   const current = state.players[state.currentPlayerIndex];
   const messages = isMoving ? ["이동 중…"] : describeTurn(state);
@@ -81,8 +81,12 @@ export function TurnControls({
 
       <div className={styles.buttons}>
         {state.phase === "finished" && (
-          <button type="button" className={styles.primary} onClick={onRestart}>
-            다시 하기
+          <button
+            type="button"
+            className={styles.primary}
+            onClick={onShowResult}
+          >
+            결과 보기
           </button>
         )}
 

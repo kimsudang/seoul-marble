@@ -1,0 +1,21 @@
+/* 플레이어 색 클래스. 붙이면 --player-color 변수에 그 색이 들어간다.
+   [결정] 말·주인 막대·정보 자리·시작 화면이 이 한 파일을 같이 쓴다. 색을 추가할 때 여기와 playerColors.ts만 고친다.
+   [주의] 클래스 이름은 playerColors.ts의 PlayerColorId와 같아야 한다. */
+.red {
+  --player-color: var(--color-player-red);
+}
+.blue {
+  --player-color: var(--color-player-blue);
+}
+.green {
+  --player-color: var(--color-player-green);
+}
+.yellow {
+  --player-color: var(--color-player-yellow);
+}
+.purple {
+  --player-color: var(--color-player-purple);
+}
+.orange {
+  --player-color: var(--color-player-orange);
+}

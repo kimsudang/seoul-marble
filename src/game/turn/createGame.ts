@@ -29,6 +29,7 @@ export function createGame(playerNames: readonly string[]): GameState {
       position: START_POSITION,
       cash: STARTING_CASH,
       isBankrupt: false,
+      eliminatedOrder: null,
     })),
     currentPlayerIndex: 0,
     turnNumber: 1,

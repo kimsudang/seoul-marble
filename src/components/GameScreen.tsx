@@ -3,13 +3,13 @@
 //        (docs/plan/03-주사위와-이동.md 4-1, docs/plan/07-플레이-화면.md)
 // [결정] 주사위 값은 화면에서 rollDice()로 만들어 행동에 담는다. 테스트에서는 정해진 눈을 넣을 수 있게 속성으로 받는다.
 
-import { useReducer, useState, type CSSProperties } from "react";
-import { createGame } from "../game/turn/createGame";
+import { useEffect, useReducer, useState, type CSSProperties } from "react";
 import { rollDice as rollRandomDice } from "../game/turn/dice";
 import { gameReducer, propertiesOwnedBy } from "../game/turn/gameReducer";
-import type { DicePair } from "../game/turn/gameTypes";
+import type { DicePair, GameState } from "../game/turn/gameTypes";
+import type { GameSettings } from "../gameSettings";
+import { ConfirmDialog } from "./ConfirmDialog";
 import { GameBoard } from "./GameBoard";
-import type { PlayerColorId } from "./playerColors";
 import { PlayerPanel } from "./PlayerPanel";
 import { seatsForPlayerCount } from "./seats";
 import { TurnControls } from "./TurnControls";
@@ -20,9 +20,16 @@ import styles from "./GameScreen.module.css";
 export const MOVE_STEP_MS = 150;
 
 type GameScreenProps = {
-  playerNames: readonly string[];
-  playerColors: readonly PlayerColorId[];
-  onRestart: () => void;
+  /** 차례 순서대로의 이름과 말 색 */
+  settings: GameSettings;
+  /** 시작 상태. 새 게임이면 createGame 결과, 이어하기면 저장된 상태 */
+  initialState: GameState;
+  /** 상태가 바뀔 때마다 부른다 (브라우저 저장용) */
+  onStateChange: (state: GameState) => void;
+  /** 게임이 끝난 뒤 [결과 보기] */
+  onShowResult: (state: GameState) => void;
+  /** [그만하기]를 확인했을 때 */
+  onQuit: () => void;
   /** 주사위를 만드는 함수. 기본은 무작위. */
   rollDice?: () => DicePair;
   /** 한 칸 이동 시간. 테스트에서 0으로 줄인다. */
@@ -30,16 +37,22 @@ type GameScreenProps = {
 };
 
 export function GameScreen({
-  playerNames,
-  playerColors,
-  onRestart,
+  settings,
+  initialState,
+  onStateChange,
+  onShowResult,
+  onQuit,
   rollDice = rollRandomDice,
   moveStepMs = MOVE_STEP_MS,
 }: GameScreenProps) {
-  // createGame은 처음 한 번만 부른다 (세 번째 인자: 초기 상태를 만드는 함수)
-  const [state, dispatch] = useReducer(gameReducer, playerNames, (names) =>
-    createGame([...names]),
-  );
+  const [state, dispatch] = useReducer(gameReducer, initialState);
+  const [isQuitDialogOpen, setIsQuitDialogOpen] = useState(false);
+  const playerColors = settings.playerColors;
+
+  // 행동마다 저장한다. 첫 화면(시작 상태)도 저장해 바로 새로고침해도 이어할 수 있게. (T04)
+  useEffect(() => {
+    onStateChange(state);
+  }, [state, onStateChange]);
   const [rollCount, setRollCount] = useState(0);
   const { positions, isMoving } = useAnimatedPositions(state, moveStepMs);
 
@@ -57,6 +70,22 @@ export function GameScreen({
 
   return (
     <div className={styles.screen}>
+      <button
+        type="button"
+        className={styles.quitButton}
+        onClick={() => setIsQuitDialogOpen(true)}
+      >
+        그만하기
+      </button>
+      {isQuitDialogOpen && (
+        <ConfirmDialog
+          message="게임을 그만하고 처음으로 갈까요? 진행 상황은 지워져요."
+          confirmLabel="그만하기"
+          cancelLabel="계속하기"
+          onConfirm={onQuit}
+          onCancel={() => setIsQuitDialogOpen(false)}
+        />
+      )}
       {state.players.map((player) => (
         <PlayerPanel
           key={player.id}
@@ -86,7 +115,7 @@ export function GameScreen({
               onSell={(cellIndex) =>
                 dispatch({ type: "sellProperty", cellIndex })
               }
-              onRestart={onRestart}
+              onShowResult={() => onShowResult(state)}
             />
           }
         />

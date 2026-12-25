@@ -12,6 +12,7 @@ import { cellGridPosition, isCornerCell } from "./boardLayout";
 import { CellIcon } from "./CellIcon";
 import { describeCell, type CellOwner } from "./cellDescription";
 import styles from "./BoardCell.module.css";
+import playerColorStyles from "./playerColors.module.css";
 
 type BoardCellProps = {
   cell: Cell;
@@ -60,7 +61,7 @@ export function BoardCell({
       <div className={styles.tokens}>{children}</div>
       {owner !== null && (
         <div
-          className={`${styles.ownerBar} ${styles[`owner-${owner.colorId}`]}`}
+          className={`${styles.ownerBar} ${playerColorStyles[owner.colorId]}`}
         />
       )}
     </li>

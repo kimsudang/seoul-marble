@@ -15,6 +15,8 @@ export type Player = {
   cash: number;
   /** 파산해서 탈락했는지. 탈락한 사람의 말은 판에 남지만 차례는 건너뛴다. (작업 05 D-5) */
   isBankrupt: boolean;
+  /** 몇 번째로 탈락했는지 (1부터). 탈락하지 않았으면 null. 결과 화면의 순위에 쓴다. (작업 08 D-6) */
+  eliminatedOrder: number | null;
 };
 
 /**

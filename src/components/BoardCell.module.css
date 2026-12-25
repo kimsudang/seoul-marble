@@ -121,16 +121,12 @@
   right: 0;
   bottom: 0;
   height: var(--size-owner-bar);
+  /* 색은 playerColors.module.css의 색 클래스가 --player-color로 넘겨준다 */
+  background: var(--player-color);
 }
 
-.owner-red {
-  background: var(--color-player-red);
-}
 .owner-blue {
   background: var(--color-player-blue);
-}
-.owner-green {
-  background: var(--color-player-green);
 }
 .owner-yellow {
   background: var(--color-player-yellow);
