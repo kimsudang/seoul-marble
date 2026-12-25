@@ -1,17 +1,18 @@
 .die {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: var(--size-die);
   height: var(--size-die);
-  padding: 16%;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-template-rows: repeat(3, minmax(0, 1fr));
-  gap: 6%;
+  flex: 0 0 auto;
   background: var(--color-die);
   border: var(--border-width) solid var(--color-line);
   border-radius: var(--radius-medium);
 }
 
-.pip {
-  border-radius: var(--radius-round);
-  background: var(--color-line);
+.number {
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-die);
+  line-height: 1;
+  color: var(--color-line);
 }

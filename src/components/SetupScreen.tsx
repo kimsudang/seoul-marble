@@ -3,6 +3,7 @@ import { GAME_TITLE } from "../game/gameInfo";
 import {
   defaultPlayerName,
   MAX_NAME_LENGTH,
+  resolveDuplicateColors,
   type SetupDraft,
 } from "../gameSettings";
 import { PlayerCountCard } from "./PlayerCountCard";
@@ -89,7 +90,11 @@ export function SetupScreen({
               playerCount={count}
               colors={draft.colors}
               isSelected={draft.playerCount === count}
-              onSelect={() => onDraftChange({ ...draft, playerCount: count })}
+              onSelect={() =>
+                onDraftChange(
+                  resolveDuplicateColors({ ...draft, playerCount: count }),
+                )
+              }
             />
           ))}
         </div>

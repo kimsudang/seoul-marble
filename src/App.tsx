@@ -136,15 +136,13 @@ function App() {
           />
         );
       case "result":
+        // [결정] 같은 사람들로 다시 할 때도 매번 주사위로 차례를 다시 정한다. (2026-12-25 사용자 결정)
         return (
           <ResultScreen
             state={screen.finalState}
             settings={screen.settings}
             onReplay={() =>
-              startPlaying(
-                screen.settings,
-                createGame(screen.settings.playerNames),
-              )
+              setScreen({ kind: "ordering", settings: screen.settings })
             }
             onHome={goHome}
           />

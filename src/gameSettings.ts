@@ -3,6 +3,7 @@
 
 import {
   DEFAULT_PLAYER_COLORS,
+  PLAYER_COLOR_CHOICES,
   type PlayerColorId,
 } from "./components/playerColors";
 
@@ -32,6 +33,27 @@ export function createDefaultDraft(): SetupDraft {
     names: ["", "", "", ""],
     colors: [...DEFAULT_PLAYER_COLORS],
   };
+}
+
+/**
+ * 인원 안에서 같은 색을 쓰는 사람이 있으면, 뒷사람의 색을 남는 색 중 첫 번째로 바꾼다. (작업 08 D-4)
+ * [주의] 인원을 늘리면 그동안 보이지 않던 칸의 색이 앞사람과 겹칠 수 있다.
+ *        예: 2명일 때 1번이 초록을 고른 뒤 3명으로 늘리면 3번(기본 초록)과 겹친다. 그래서 인원을 바꿀 때 꼭 부른다.
+ */
+export function resolveDuplicateColors(draft: SetupDraft): SetupDraft {
+  const colors = [...draft.colors];
+  for (let index = 0; index < draft.playerCount; index++) {
+    const usedBefore = colors.slice(0, index);
+    if (usedBefore.includes(colors[index])) {
+      const used = colors.slice(0, draft.playerCount);
+      const free = PLAYER_COLOR_CHOICES.find((color) => !used.includes(color));
+      // 6색 중 최대 4명이므로 남는 색은 항상 있다.
+      if (free !== undefined) {
+        colors[index] = free;
+      }
+    }
+  }
+  return { ...draft, colors };
 }
 
 /** 비워 둔 이름은 "플레이어 N"으로 (작업 08 D-2) */

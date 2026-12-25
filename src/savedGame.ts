@@ -10,6 +10,7 @@ import type { GameState } from "./game/turn/gameTypes";
 import {
   createDefaultDraft,
   MAX_PLAYER_COUNT,
+  resolveDuplicateColors,
   type GameSettings,
   type SetupDraft,
 } from "./gameSettings";
@@ -68,7 +69,7 @@ export function loadSetupDraft(): SetupDraft {
   ) {
     return createDefaultDraft();
   }
-  return parsed.draft;
+  return resolveDuplicateColors(parsed.draft);
 }
 
 // 3. 모양 검사

@@ -82,4 +82,20 @@ describe("SetupScreen", () => {
     fireEvent.click(screen.getByRole("button", { name: "시작하기" }));
     expect(onStart.mock.calls[0][0].names[0]).toBe("철수");
   });
+
+  it("인원을 늘려도 같은 색이 생기지 않는다 (3명 같은 색 버그)", () => {
+    render(<Harness />);
+    const firstColors = screen.getByRole("radiogroup", { name: "1번 말 색" });
+    fireEvent.click(
+      firstColors.querySelector('[aria-label="초록"]') as HTMLButtonElement,
+    );
+    fireEvent.click(screen.getByRole("button", { name: /3명/ }));
+    const checked = [1, 2, 3].map((number) =>
+      screen
+        .getByRole("radiogroup", { name: `${number}번 말 색` })
+        .querySelector('[aria-checked="true"]')
+        ?.getAttribute("aria-label"),
+    );
+    expect(new Set(checked).size).toBe(3);
+  });
 });

@@ -59,7 +59,8 @@
   --size-token: clamp(10px, 2.2cqi, 22px);
   --size-owner-bar: clamp(3px, 0.7cqi, 7px);
   --size-board-max: 960px;
-  --size-die: clamp(32px, 7cqi, 64px);
+  --size-die: clamp(36px, 7cqi, 64px);
+  --font-size-die: clamp(20px, 4cqi, 36px);
   --font-size-control: clamp(12px, 2cqi, 18px);
   --font-size-message: clamp(11px, 1.8cqi, 16px);
   --size-button-min-height: 40px;
