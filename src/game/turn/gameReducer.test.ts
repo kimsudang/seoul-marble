@@ -44,13 +44,13 @@ describe("이동", () => {
     });
   });
 
-  it("39번을 넘으면 0번부터 다시 세고 월급 200을 받는다", () => {
+  it("39번을 넘으면 0번부터 다시 세고 월급 100을 받는다", () => {
     const state = roll(
       placeCurrentPlayer(createGame(["가", "나"]), 36),
       [3, 4],
     );
     expect(currentPlayer(state).position).toBe(3);
-    expect(currentPlayer(state).cash).toBe(1700);
+    expect(currentPlayer(state).cash).toBe(1600);
     expect(state.lastMove?.receivedSalary).toBe(true);
   });
 
@@ -60,7 +60,7 @@ describe("이동", () => {
       [3, 4],
     );
     expect(currentPlayer(state).position).toBe(0);
-    expect(currentPlayer(state).cash).toBe(1700);
+    expect(currentPlayer(state).cash).toBe(1600);
   });
 
   it("시작칸에서 출발하는 것은 지나간 것이 아니다", () => {

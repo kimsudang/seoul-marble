@@ -110,7 +110,7 @@ describe("살 수 없는 칸", () => {
       [3, 4],
     ); // 0 시작
     expect(canBuyProperty(onStart)).toBe(false);
-    expect(cashOf(onStart, 0)).toBe(1700); // 월급만
+    expect(cashOf(onStart, 0)).toBe(1600); // 월급만
   });
 
   it("내 땅에 도착하면 통행료도 없고 다시 살 수도 없다", () => {
@@ -149,7 +149,7 @@ describe("통행료", () => {
     let state = setOwner(createGame(["가", "나"]), 3, 1);
     state = setPlayer(state, 0, { position: 36 });
     state = roll(state, [3, 4]); // 0 지나 3 강북구
-    expect(cashOf(state, 0)).toBe(1500 + 200 - 12);
+    expect(cashOf(state, 0)).toBe(1500 + 100 - 12);
   });
 
   it("3번째 더블로 무인도에 보내지면 도착 칸 처리가 없다", () => {
